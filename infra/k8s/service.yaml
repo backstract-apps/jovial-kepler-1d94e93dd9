@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jovial-kepler-1d94e93dd9-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: jovial-kepler-1d94e93dd9
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

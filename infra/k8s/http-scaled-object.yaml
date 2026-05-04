@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jovial-kepler-1d94e93dd9-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-55102d-coll-a7764ec007b94e36ae7ca7be69ee6e4e/ # e.g. /infallible-naveen-... jovial-kepler-1d94e93dd9/
+  scaleTargetRef:
+    name: jovial-kepler-1d94e93dd9-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jovial-kepler-1d94e93dd9-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
